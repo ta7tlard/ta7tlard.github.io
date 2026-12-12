@@ -23,7 +23,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#141216;--bg2:#1a171e;--card:#1e1a22;--line:#2e2833;--text:#ece7df;--muted:#a79f96;--crimson:#8f1620;--crimson2:#a31d28;--bright:#e10600}
 html{scroll-behavior:smooth}
-body{background:radial-gradient(900px 500px at 85% -5%,rgba(143,22,32,.28),transparent 60%),radial-gradient(700px 420px at 0% 30%,rgba(143,22,32,.14),transparent 60%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.55;padding-bottom:92px}
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(143,22,32,.28),transparent 60%),radial-gradient(700px 420px at 0% 30%,rgba(143,22,32,.14),transparent 60%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.55;padding-bottom:112px}
 html[dir=rtl] body{font-family:Cairo,Manrope,sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(20,18,22,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -102,19 +102,38 @@ html[dir=rtl] .rule b{font-family:Cairo,sans-serif;font-weight:900;font-size:24p
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:10px}
 summary{font-weight:800;font-size:17px;cursor:pointer}
 details p{color:var(--muted);margin-top:10px;font-weight:600}
-.playlist-label{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:.5px;margin-bottom:16px}
-.playlist-frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 18px 44px rgba(0,0,0,.45)}
-.playlist-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.playlist-actions{margin-top:16px;text-align:center}
 .final{text-align:center;padding:52px 0 30px}
 .final h2{margin-bottom:10px}
 .final p{color:var(--muted);margin-bottom:24px;font-weight:600}
 footer{text-align:center;color:var(--muted);font-size:13.5px;padding:18px 0 8px;border-top:1px solid var(--line);margin-top:26px}
-.stickybar{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(20,18,22,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-.stickybar .inner{max-width:1080px;margin:0 auto;display:flex;gap:14px;align-items:center}
-.stickybar .txt{font-weight:800}
+.stickybar{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(20,18,22,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.stickybar .inner{max-width:1180px;margin:0 auto;display:flex;gap:18px;align-items:center}
+.player-controls{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
+.yt-play{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--bright);color:#fff;border:1px solid var(--crimson2);display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 22px rgba(225,6,0,.28)}
+.yt-play:hover{background:var(--crimson2)}
+.yt-play svg{width:22px;height:22px;fill:currentColor;display:block}
+.yt-play .icon-pause{display:none}
+.yt-play.is-playing .icon-play{display:none}
+.yt-play.is-playing .icon-pause{display:block}
+.yt-meta{min-width:110px;max-width:280px;flex:0 1 240px}
+.yt-label{font-size:13px;font-weight:800;letter-spacing:.4px;color:#ff8a84;line-height:1.15;white-space:nowrap}
+.yt-track{font-size:14px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.yt-next{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:transparent;color:var(--text);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer}
+.yt-next:hover{border-color:var(--crimson2);background:var(--card)}
+.yt-next svg{width:20px;height:20px;fill:currentColor;display:block}
+.yt-next:disabled{opacity:.35;cursor:not-allowed}
+.yt-open{padding:10px 16px;white-space:nowrap}
+.booking{display:flex;align-items:center;gap:14px;margin-inline-start:auto}
+.stickybar .txt{font-weight:800;white-space:nowrap}
 .stickybar .txt small{display:block;color:var(--muted);font-weight:700}
-.stickybar .btn{margin-inline-start:auto;white-space:nowrap}
+.booking .btn{padding:12px 22px;white-space:nowrap}
+.yt-window{position:absolute;bottom:calc(100% + 12px);inset-inline-start:16px;width:min(378px,94vw);background:rgba(23,20,27,.98);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.58);z-index:61}
+.yt-window[hidden]{display:none!important}
+.yt-window-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px 10px;font-weight:800}
+.yt-close{flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:22px;line-height:1;cursor:pointer}
+.yt-close:hover{border-color:var(--crimson2);background:var(--card)}
+.yt-player-wrap{width:100%;height:200px;background:#000;border-radius:12px;overflow:hidden}
+.yt-player-wrap iframe{width:100%;height:100%;display:block;border:0}
 .reveal{opacity:.18;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media (max-width:820px){
@@ -125,7 +144,18 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:18px 0 8px;
 .packages,.rules,.steps{grid-template-columns:1fr}
 .post{align-items:flex-start}
 .thumb{flex-basis:92px}.thumb img{width:92px;height:116px}
-.stickybar .txt small{display:none}
+.stickybar .txt small{display:block}
+}
+@media (max-width:1024px){
+body{padding-bottom:178px}
+.stickybar{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.stickybar .inner{flex-direction:column;align-items:stretch;gap:8px}
+.player-controls{width:100%}
+.yt-meta{flex:1 1 auto;min-width:0;max-width:none}
+.yt-open{padding:9px 12px;font-size:14px}
+.booking{width:100%;margin-inline-start:0;justify-content:space-between}
+.booking .btn{padding:11px 18px}
+.yt-window{inset-inline-start:12px}
 }
 @media (prefers-reduced-motion:reduce){
 *{transition:none!important;animation:none!important}
@@ -299,11 +329,6 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
-<section>
-<h2 class="playlist-label">ta7telard playlist</h2>
-<div class="playlist-frame reveal"><iframe src="https://www.youtube.com/embed/videoseries?list=PLsuo2h0lgIFXkSOykJhjMztypr5joTubG" title="ta7telard playlist" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-<div class="playlist-actions"><a class="btn btn-ghost" href="https://music.youtube.com/playlist?list=PLsuo2h0lgIFXkSOykJhjMztypr5joTubG" target="_blank" rel="noopener"><span data-en="Open on YouTube" data-ar="افتح على يوتيوب">Open on YouTube</span></a></div>
-</section>
 
 <section>
 <h2><span data-en="Questions" data-ar="أسئلة">Questions</span><span class="dot">.</span></h2>
@@ -320,9 +345,22 @@ html{scroll-behavior:auto}
 <footer>ta7telard · تحت الأرض · @ta7telard — <span data-en="Numbers: Instagram Insights, last 30 days." data-ar="الأرقام: Instagram Insights، آخر 30 يوم.">Numbers: Instagram Insights, last 30 days.</span></footer>
 </main>
 
-<div class="stickybar"><div class="inner">
+<div class="stickybar">
+<div class="yt-window" id="ytWindow" hidden>
+<div class="yt-window-head"><span>ta7telard playlist</span><button class="yt-close" id="ytClose" type="button" aria-label="Close player">&times;</button></div>
+<div class="yt-player-wrap"><div id="ytPlayer"></div></div>
+</div>
+<div class="inner">
+<div class="player-controls">
+<a class="yt-play" id="ytPlay" href="#" target="_blank" rel="noopener" aria-label="Play" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-play" d="M8 5v14l11-7z"/><path class="icon-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></a>
+<div class="yt-meta"><div class="yt-label">ta7telard playlist</div><div class="yt-track" id="ytTrack">Press play</div></div>
+<button class="yt-next" id="ytNext" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6z"/><path d="M16 6h2v12h-2z"/></svg></button>
+<a class="btn btn-ghost yt-open" id="ytOpen" href="https://music.youtube.com/playlist?list=PLsuo2h0lgIFXkSOykJhjMztypr5joTubG" target="_blank" rel="noopener"><span data-en="Open on YouTube" data-ar="افتح على يوتيوب">Open on YouTube</span></a>
+</div>
+<div class="booking">
 <div class="txt"><span data-en="Promote your event" data-ar="روّج للإيفنت بتاعك">Promote your event</span><small><span data-en="Packages from 1,500 EGP" data-ar="الباقات بتبدأ من 1,500 جنيه">Packages from 1,500 EGP</span></small></div>
 <a class="btn" href="https://www.instagram.com/ta7telard/" target="_blank" rel="noopener"><span data-en="Book on Instagram" data-ar="احجز على إنستجرام">Book on Instagram</span></a>
+</div>
 </div></div>
 
 <script>
@@ -335,6 +373,7 @@ function setLang(l){
   document.documentElement.dir=(l==='ar'?'rtl':'ltr');
   document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.getAttribute('data-'+l);});
   btn.textContent=(l==='ar'?'EN':'AR');
+  if(typeof refreshTrackLabel==='function')refreshTrackLabel();
   document.title=(l==='ar'?'تحت الأرض — تسويق إيفنتات لجمهور الريف في مصر':"ta7telard — Event promotion for Egypt's rave scene");
 }
 btn.addEventListener('click',function(){setLang(lang==='en'?'ar':'en');});
@@ -358,6 +397,144 @@ var io=new IntersectionObserver(function(entries){
 },{threshold:.15});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 document.querySelectorAll('.stats .count').forEach(function(el){io.observe(el);});
+
+var ytApiReady=false,ytApiFailed=false,ytPlayer=null,ytPlayerReady=false;
+var ytDesiredPlay=false,ytIsPlaying=false,ytTrackTitle='',ytErrorCount=0,ytApiTimer=null;
+var ytPlayBtn=document.getElementById('ytPlay');
+var ytNextBtn=document.getElementById('ytNext');
+var ytCloseBtn=document.getElementById('ytClose');
+var ytWindow=document.getElementById('ytWindow');
+var ytTrack=document.getElementById('ytTrack');
+var ytOpenBtn=document.getElementById('ytOpen');
+if(ytPlayBtn&&ytOpenBtn)ytPlayBtn.href=ytOpenBtn.href;
+function refreshTrackLabel(){
+  if(!ytTrack)return;
+  if(ytTrackTitle){ytTrack.textContent=ytTrackTitle;}
+  else if(ytApiFailed){ytTrack.textContent=(lang==='ar'?'افتح على يوتيوب':'Open on YouTube');}
+  else if(ytDesiredPlay&&!ytPlayerReady){ytTrack.textContent=(lang==='ar'?'بيحمّل...':'Loading...');}
+  else{ytTrack.textContent=(lang==='ar'?'دوس تشغيل':'Press play');}
+  ytTrack.title=ytTrack.textContent;
+  if(ytPlayBtn)ytPlayBtn.setAttribute('aria-label',ytIsPlaying?(lang==='ar'?'إيقاف مؤقت':'Pause'):(lang==='ar'?'تشغيل':'Play'));
+  if(ytNextBtn)ytNextBtn.setAttribute('aria-label',lang==='ar'?'التراك اللي بعده':'Next track');
+  if(ytCloseBtn)ytCloseBtn.setAttribute('aria-label',lang==='ar'?'اقفل المشغل':'Close player');
+}
+function setYtPlaying(playing){
+  ytIsPlaying=!!playing;
+  if(ytPlayBtn){
+    ytPlayBtn.classList.toggle('is-playing',ytIsPlaying);
+    ytPlayBtn.setAttribute('aria-pressed',ytIsPlaying?'true':'false');
+  }
+  refreshTrackLabel();
+}
+function updateYtTitle(player){
+  try{
+    var data=player&&player.getVideoData?player.getVideoData():null;
+    if(data&&data.title)ytTrackTitle=data.title;
+  }catch(e){}
+  refreshTrackLabel();
+}
+function scheduleYtTitleUpdate(player){
+  setTimeout(function(){updateYtTitle(player||ytPlayer);},600);
+  setTimeout(function(){updateYtTitle(player||ytPlayer);},1600);
+}
+function openYtWindow(){if(ytWindow)ytWindow.hidden=false;}
+function closeYtWindow(){
+  ytDesiredPlay=false;
+  if(ytPlayer&&ytPlayerReady&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();
+  setYtPlaying(false);
+  if(ytWindow)ytWindow.hidden=true;
+  refreshTrackLabel();
+}
+function createYtPlayer(){
+  if(ytPlayer||!ytApiReady||!window.YT||!YT.Player)return;
+  ytPlayer=new YT.Player('ytPlayer',{
+    width:'356',
+    height:'200',
+    playerVars:{listType:'playlist',list:'PLsuo2h0lgIFXkSOykJhjMztypr5joTubG',playsinline:1,rel:0},
+    events:{
+      onReady:function(event){
+        ytPlayerReady=true;
+        updateYtTitle(event.target);
+        if(ytDesiredPlay)event.target.playVideo();
+      },
+      onStateChange:function(event){
+        updateYtTitle(event.target);
+        scheduleYtTitleUpdate(event.target);
+        if(event.data===YT.PlayerState.PLAYING){ytErrorCount=0;setYtPlaying(true);}
+        else if(event.data===YT.PlayerState.BUFFERING){setYtPlaying(true);}
+        else if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){setYtPlaying(false);}
+      },
+      onError:function(event){
+        ytErrorCount++;
+        updateYtTitle(event.target);
+        if(ytDesiredPlay&&ytErrorCount<=10&&ytPlayer&&ytPlayer.nextVideo){ytPlayer.nextVideo();}
+        else{setYtPlaying(false);}
+      }
+    }
+  });
+}
+function failYtApi(){
+  if(ytApiReady||ytPlayerReady||ytApiFailed)return;
+  ytApiFailed=true;
+  var wasPending=ytDesiredPlay;
+  ytDesiredPlay=false;
+  setYtPlaying(false);
+  if(ytNextBtn)ytNextBtn.disabled=true;
+  refreshTrackLabel();
+  if(wasPending&&ytOpenBtn){
+    window.open(ytOpenBtn.href,'_blank','noopener');
+    if(ytWindow)ytWindow.hidden=true;
+  }
+}
+window.onYouTubeIframeAPIReady=function(){
+  ytApiReady=true;
+  if(ytApiTimer)clearTimeout(ytApiTimer);
+  if(ytDesiredPlay&&!ytApiFailed)createYtPlayer();
+  refreshTrackLabel();
+};
+(function loadYtApi(){
+  var tag=document.createElement('script');
+  tag.src='https://www.youtube.com/iframe_api';
+  tag.async=true;
+  tag.onerror=failYtApi;
+  document.head.appendChild(tag);
+  ytApiTimer=setTimeout(function(){
+    if(!window.YT||!YT.Player)failYtApi();
+  },5000);
+})();
+if(ytPlayBtn)ytPlayBtn.addEventListener('click',function(event){
+  if(ytApiFailed)return;
+  event.preventDefault();
+  if(ytIsPlaying){
+    ytDesiredPlay=false;
+    if(ytPlayer&&ytPlayerReady&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();
+    setYtPlaying(false);
+    return;
+  }
+  ytDesiredPlay=true;
+  openYtWindow();
+  refreshTrackLabel();
+  if(ytApiReady){
+    createYtPlayer();
+    if(ytPlayer&&ytPlayerReady&&ytPlayer.playVideo)ytPlayer.playVideo();
+  }
+});
+if(ytNextBtn)ytNextBtn.addEventListener('click',function(){
+  if(ytApiFailed)return;
+  ytDesiredPlay=true;
+  openYtWindow();
+  refreshTrackLabel();
+  if(ytApiReady){
+    createYtPlayer();
+    if(ytPlayer&&ytPlayerReady&&ytPlayer.nextVideo){
+      ytPlayer.nextVideo();
+      if(ytPlayer.playVideo)ytPlayer.playVideo();
+      scheduleYtTitleUpdate(ytPlayer);
+    }
+  }
+});
+if(ytCloseBtn)ytCloseBtn.addEventListener('click',closeYtWindow);
+refreshTrackLabel();
 })();
 </script>
 </body>
