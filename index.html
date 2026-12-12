@@ -102,6 +102,10 @@ html[dir=rtl] .rule b{font-family:Cairo,sans-serif;font-weight:900;font-size:24p
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:10px}
 summary{font-weight:800;font-size:17px;cursor:pointer}
 details p{color:var(--muted);margin-top:10px;font-weight:600}
+.playlist-label{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:.5px;margin-bottom:16px}
+.playlist-frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.playlist-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.playlist-actions{margin-top:16px;text-align:center}
 .final{text-align:center;padding:52px 0 30px}
 .final h2{margin-bottom:10px}
 .final p{color:var(--muted);margin-bottom:24px;font-weight:600}
@@ -293,6 +297,12 @@ html{scroll-behavior:auto}
 <div class="step reveal"><div class="n">2</div><p><span data-en="We design and post — content made by ta7telard" data-ar="إحنا بنصمم وبننشر — المحتوى من تحت الأرض">We design and post — content made by ta7telard</span></p></div>
 <div class="step reveal"><div class="n">3</div><p><span data-en="Results report within 72 hours" data-ar="تقرير النتائج خلال 72 ساعة">Results report within 72 hours</span></p></div>
 </div>
+</section>
+
+<section>
+<h2 class="playlist-label">ta7telard playlist</h2>
+<div class="playlist-frame reveal"><iframe src="https://www.youtube.com/embed/videoseries?list=PLsuo2h0lgIFXkSOykJhjMztypr5joTubG" title="ta7telard playlist" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="playlist-actions"><a class="btn btn-ghost" href="https://music.youtube.com/playlist?list=PLsuo2h0lgIFXkSOykJhjMztypr5joTubG" target="_blank" rel="noopener"><span data-en="Open on YouTube" data-ar="افتح على يوتيوب">Open on YouTube</span></a></div>
 </section>
 
 <section>
